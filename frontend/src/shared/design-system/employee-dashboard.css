@@ -1,0 +1,433 @@
+/* ==========================================================================
+   Luxury Linear/Vercel Executive Monochrome Design System (Personal Workspace)
+   ========================================================================== */
+
+.employee-dashboard {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding-bottom: 3rem;
+}
+
+/* 1. Luxury Executive Welcome Hero Banner */
+.employee-welcome {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  padding: 2.25rem 2.5rem;
+  border-radius: 20px;
+  background: linear-gradient(135deg, #09090b 0%, #18181b 50%, #0f172a 100%);
+  color: #ffffff;
+  border: 1px solid #27272a;
+  box-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.3), 0 4px 12px -2px rgba(0, 0, 0, 0.2);
+}
+
+.employee-welcome::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 380px;
+  height: 380px;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.05) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.employee-welcome h1 {
+  position: relative;
+  font-size: 1.75rem;
+  line-height: 1.25;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  margin: 0.35rem 0;
+  color: #ffffff;
+}
+
+.employee-welcome p {
+  position: relative;
+  margin: 0;
+  color: #a1a1aa;
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+.welcome-profile {
+  position: relative;
+  z-index: 1;
+  min-width: 260px;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.875rem 1.25rem;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(16px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.welcome-profile .avatar {
+  background: #ffffff;
+  color: #09090b;
+  font-weight: 900;
+  font-size: 1.125rem;
+  border: 2px solid rgba(255, 255, 255, 0.2);
+}
+
+.welcome-profile > span:last-child {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.welcome-profile strong {
+  font-size: 0.9375rem;
+  color: #ffffff;
+  font-weight: 700;
+}
+
+.welcome-profile small {
+  font-size: 0.75rem;
+  color: #a1a1aa;
+}
+
+/* 2. Executive KPI Grid (4 Cards) */
+.employee-dashboard .dashboard-kpis {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.25rem;
+  margin: 0;
+}
+
+.dashboard-kpis .metric-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.625rem;
+  background: #ffffff;
+  border: 1px solid #e4e4e7;
+  border-radius: 16px;
+  padding: 1.35rem 1.5rem;
+  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.04), 0 1px 2px -1px rgba(0, 0, 0, 0.04);
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.dashboard-kpis .metric-card:hover {
+  border-color: #09090b;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.08);
+}
+
+.dashboard-kpis .metric-card > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.dashboard-kpis .metric-card span {
+  font-size: 0.775rem;
+  font-weight: 700;
+  color: #71717a;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.dashboard-kpis .metric-card svg {
+  width: 20px;
+  height: 20px;
+  padding: 8px;
+  box-sizing: content-box;
+  border-radius: 10px;
+  background: #f4f4f5;
+  color: #09090b;
+  border: 1px solid #e4e4e7;
+}
+
+.dashboard-kpis .metric-card strong {
+  font-size: 1.75rem;
+  font-weight: 800;
+  color: #09090b;
+  letter-spacing: -0.03em;
+}
+
+.dashboard-kpis .metric-card small {
+  font-size: 0.775rem;
+  color: #71717a;
+}
+
+.dashboard-kpis .profile-state {
+  font-size: 1.125rem;
+  line-height: 1.4;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: #09090b;
+  font-weight: 800;
+}
+
+/* 3. Luxury Today Attendance Banner */
+.dashboard-attendance {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  margin: 0;
+  border-radius: 18px;
+  padding: 1.5rem 2rem;
+  background: #18181b;
+  color: #ffffff;
+  border: 1px solid #27272a;
+  box-shadow: 0 8px 24px -4px rgba(0, 0, 0, 0.15);
+}
+
+.dashboard-attendance.is-active {
+  background: #09090b;
+  border-color: #3f3f46;
+}
+
+.dashboard-attendance h2 {
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: #ffffff;
+  margin: 0.25rem 0 0.15rem;
+  letter-spacing: -0.02em;
+}
+
+.dashboard-attendance p {
+  font-size: 0.84375rem;
+  color: #a1a1aa;
+  margin: 0;
+}
+
+.attendance-cta {
+  position: relative;
+  z-index: 1;
+  min-height: 48px;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0 1.5rem;
+  border-radius: 12px;
+  background: #ffffff;
+  color: #09090b;
+  font-size: 0.875rem;
+  font-weight: 800;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2);
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  text-decoration: none;
+}
+
+.attendance-cta:hover {
+  background: #f4f4f5;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+}
+
+.attendance-cta svg {
+  width: 18px;
+  height: 18px;
+  color: #09090b;
+}
+
+/* 4. Main Dashboard Grid (Quick Actions & Recent Requests) */
+.employee-dashboard .dashboard-content {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(380px, 0.7fr);
+  gap: 1.5rem;
+}
+
+.quick-action-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.quick-action-grid > a {
+  min-height: 80px;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 1.25rem;
+  border: 1px solid #e4e4e7;
+  border-radius: 14px;
+  background: #ffffff;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  text-decoration: none;
+  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.03);
+}
+
+.quick-action-grid > a:hover {
+  border-color: #09090b;
+  background: #fafafa;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px -4px rgba(0, 0, 0, 0.08);
+}
+
+.list-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  background: #f4f4f5;
+  color: #09090b;
+  border: 1px solid #e4e4e7;
+  flex-shrink: 0;
+}
+
+.list-icon.green,
+.list-icon.amber,
+.list-icon.violet {
+  background: #f4f4f5;
+  color: #09090b;
+}
+
+.quick-action-grid > a > span:nth-child(2) {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.quick-action-grid strong {
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: #09090b;
+}
+
+.quick-action-grid small {
+  font-size: 0.75rem;
+  color: #71717a;
+}
+
+.quick-action-grid > a > svg {
+  width: 18px;
+  height: 18px;
+  color: #a1a1aa;
+  transition: transform 0.2s ease;
+}
+
+.quick-action-grid > a:hover > svg {
+  color: #09090b;
+  transform: translateX(2px);
+}
+
+.dashboard-requests .card-head > a {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  color: #09090b;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+
+.dashboard-requests .card-head > a:hover {
+  color: #52525b;
+}
+
+.request-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.875rem;
+  padding: 1rem 0;
+  border-top: 1px solid #e4e4e7;
+  text-decoration: none;
+  transition: background 0.15s ease;
+}
+
+.request-row > span:first-child {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.request-row strong {
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: #09090b;
+}
+
+.request-row small {
+  font-size: 0.75rem;
+  color: #71717a;
+}
+
+.dashboard-empty {
+  min-height: 150px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: #71717a;
+  gap: 0.35rem;
+}
+
+.dashboard-empty svg {
+  width: 32px;
+  height: 32px;
+  color: #09090b;
+}
+
+.dashboard-empty strong {
+  font-size: 0.875rem;
+  color: #09090b;
+}
+
+@media (max-width: 1100px) {
+  .employee-dashboard .dashboard-kpis {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .employee-dashboard .dashboard-content {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 760px) {
+  .employee-dashboard {
+    gap: 1.125rem;
+  }
+
+  .employee-welcome {
+    align-items: flex-start;
+    padding: 1.5rem;
+  }
+
+  .employee-welcome h1 {
+    font-size: 1.45rem;
+  }
+
+  .welcome-profile {
+    display: none;
+  }
+
+  .employee-dashboard .dashboard-kpis {
+    grid-template-columns: 1fr 1fr;
+    gap: 0.875rem;
+  }
+
+  .dashboard-attendance {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.125rem;
+    padding: 1.35rem;
+  }
+
+  .attendance-cta {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .quick-action-grid {
+    grid-template-columns: 1fr;
+  }
+}

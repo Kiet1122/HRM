@@ -1,0 +1,8 @@
+<Solution>
+  <Project Path="src/Hrm.Domain/Hrm.Domain.csproj" />
+  <Project Path="src/Hrm.Application/Hrm.Application.csproj" />
+  <Project Path="src/Hrm.Infrastructure/Hrm.Infrastructure.csproj" />
+  <Project Path="src/Hrm.Api/Hrm.Api.csproj" />
+  <Project Path="tests/Hrm.Domain.Tests/Hrm.Domain.Tests.csproj" />
+  <Project Path="tests/Hrm.Api.IntegrationTests/Hrm.Api.IntegrationTests.csproj" />
+</Solution>

@@ -1,0 +1,11 @@
+import { beforeEach,describe,expect,it } from 'vitest';
+import { availableWorkspaces, preferredWorkspaceForLogin, useSessionStore, type SessionAccount } from './session.store';
+const account=(id:string,roles:any[]):SessionAccount=>({id,employeeCode:'',name:'',title:'',roles});
+describe('server session',()=>{beforeEach(()=>{sessionStorage.clear();useSessionStore.getState().logout()});
+ it('allows only assigned workspaces',()=>{expect(availableWorkspaces(account('hr',['employee','hr']))).toEqual(['personal','hr']);expect(availableWorkspaces(account('manager',['employee','manager']))).toEqual(['personal','manager'])});
+ it('requires a server token for login',()=>{useSessionStore.getState().login(account('account-hr',['employee','hr']),'server-token');expect(useSessionStore.getState()).toMatchObject({workspace:'hr',actor:'hr',isAuthenticated:true,accessToken:'server-token'})});
+ it('opens personal workspace on mobile even when the account also has a management role',()=>{const hr=account('account-hr',['employee','hr']);expect(preferredWorkspaceForLogin(hr,true)).toBe('personal');useSessionStore.getState().login(hr,'server-token',preferredWorkspaceForLogin(hr,true));expect(useSessionStore.getState()).toMatchObject({workspace:'personal',actor:'employee'});});
+ it('opens the highest assigned management role on desktop and exposes that workspace',()=>{const multiRole=account('account-director',['employee','manager','hr','director','admin']);expect(preferredWorkspaceForLogin(multiRole,false)).toBe('director');expect(availableWorkspaces(multiRole)).toEqual(['personal','director','hr','manager','admin']);});
+ it('rejects an unassigned workspace',()=>{useSessionStore.getState().login(account('account-manager',['employee','manager']),'server-token');expect(useSessionStore.getState().switchWorkspace('admin')).toBe(false)});
+ it('allows an assigned admin to switch back to the technical management workspace',()=>{useSessionStore.getState().login(account('account-admin',['employee','admin']),'server-token','personal');expect(useSessionStore.getState().switchWorkspace('admin')).toBe(true);expect(useSessionStore.getState()).toMatchObject({workspace:'admin',actor:'admin'});});
+});

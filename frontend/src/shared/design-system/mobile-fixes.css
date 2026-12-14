@@ -1,0 +1,8 @@
+.sidebar-logout{margin:0 14px 18px;min-height:42px;border:1px solid #475569;border-radius:8px;background:transparent;color:#cbd5e1;display:flex;align-items:center;justify-content:center;gap:8px;font-size:12px;font-weight:650}
+.sidebar-logout svg{width:17px}
+.sidebar-logout:hover{background:#1e293b;color:#fff}
+@media(max-width:760px){
+  .page{padding-bottom:124px}
+  .sidebar-logout{margin-top:0;margin-bottom:18px}
+  .logout{display:grid!important}
+}

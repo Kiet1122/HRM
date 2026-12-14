@@ -1,0 +1,40 @@
+@import "tailwindcss";
+@import "./shared/design-system/tokens.css";
+@import "./shared/design-system/components.css";
+@import "./shared/design-system/employee-nav.css";
+@import "./shared/design-system/employee-dashboard.css";
+@import "./shared/design-system/feature-pages.css";
+@import "./shared/design-system/login-credentials.css";
+@import "./shared/design-system/attendance-history.css";
+@import "./shared/design-system/verification-flow.css";
+@import "./shared/design-system/workspace.css";
+@import "./shared/design-system/mobile-fixes.css";
+@import "./shared/design-system/personal-polish.css";
+@import "./shared/design-system/personal-workspace.css";
+@import "./shared/design-system/manager-workspace.css";
+@import "./shared/design-system/calendar.css";
+@import "./shared/design-system/job-positions.css";
+@import "./shared/design-system/organization.css";
+@import "./shared/design-system/director-attendance.css";
+@import "./shared/design-system/director-report.css";
+@import "./shared/design-system/director-employees.css";
+@import "./shared/design-system/director-shifts.css";
+@import "./shared/design-system/admin-dashboard.css";
+@import "./shared/design-system/hr-employees.css";
+@import "./shared/design-system/employee-tree.css";
+@import "./shared/design-system/shifts.css";
+@import "./shared/design-system/overtime-approval.css";
+@import "./shared/design-system/hr-attendance.css";
+@import "./shared/design-system/hr-policies.css";
+@import "./shared/design-system/hr-leave.css";
+@import "./shared/design-system/hr-payroll.css";
+*{box-sizing:border-box} html{background:var(--surface-low)} body{margin:0;min-width:320px;min-height:100vh;color:var(--ink);background:var(--surface-low);font-family:Inter,"Segoe UI",sans-serif} button,input,select,textarea{font:inherit} button,a,input,select,textarea{outline-offset:3px}:focus-visible{outline:3px solid #f59e0b} button{cursor:pointer}button:disabled{cursor:not-allowed}a{color:inherit;text-decoration:none}@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition-duration:.01ms!important;animation-duration:.01ms!important}}
+
+@media print {
+  body * { visibility: hidden !important; }
+  .personal-payslip-print, .personal-payslip-print * { visibility: visible !important; }
+  .personal-payslip-print { position: absolute !important; inset: 0 auto auto 0 !important; width: 100% !important; max-width: none !important; margin: 0 !important; padding: 0 !important; }
+  .personal-payslip-print button { display: none !important; }
+  .personal-payslip-print .shadow-sm { box-shadow: none !important; }
+  .personal-payslip-print section { break-inside: avoid; }
+}

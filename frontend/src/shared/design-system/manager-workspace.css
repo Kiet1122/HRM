@@ -1,0 +1,916 @@
+/* Manager workspace visual system: aligned with personal workspace, scoped to /manage/manager. */
+.app-shell.workspace-manager {
+  --manager-primary: #2563eb;
+  --manager-primary-dark: #1d4ed8;
+  --manager-primary-soft: #eff6ff;
+  --manager-ink: #1e293b;
+  --manager-heading: #172554;
+  --manager-muted: #64748b;
+  --manager-line: #dbe3ef;
+  --manager-surface: #f6f8fb;
+  --manager-success: #047857;
+  --manager-warning: #b45309;
+  --manager-danger: #b91c1c;
+}
+
+.app-shell.workspace-manager .shell-main {
+  background:
+    linear-gradient(180deg, #f8fbff 0%, var(--manager-surface) 260px),
+    var(--manager-surface);
+}
+
+.app-shell.workspace-manager .shell-main > main {
+  max-width: min(1180px, 100%);
+  color: var(--manager-ink);
+  padding: 28px 32px 64px;
+}
+
+.app-shell.workspace-manager .sidebar {
+  background: #fff;
+  color: var(--manager-ink);
+  border-right: 1px solid var(--manager-line);
+  box-shadow: 12px 0 32px rgba(37, 99, 235, .08);
+}
+
+.app-shell.workspace-manager .brand {
+  border-bottom-color: var(--manager-line);
+}
+
+.app-shell.workspace-manager .brand-mark {
+  background: var(--manager-primary);
+  color: #fff;
+}
+
+.app-shell.workspace-manager .brand strong {
+  color: var(--manager-heading);
+}
+
+.app-shell.workspace-manager .brand span,
+.app-shell.workspace-manager .workspace-title small {
+  color: var(--manager-muted);
+}
+
+.app-shell.workspace-manager .sidebar nav {
+  gap: 5px;
+}
+
+.app-shell.workspace-manager .sidebar nav a {
+  min-height: 44px;
+  color: #475569;
+}
+
+.app-shell.workspace-manager .sidebar nav a:hover {
+  background: var(--manager-primary-soft);
+  color: var(--manager-primary);
+}
+
+.app-shell.workspace-manager .sidebar nav a.active {
+  background: #dbeafe;
+  color: var(--manager-primary-dark);
+  box-shadow: inset 3px 0 var(--manager-primary);
+}
+
+.app-shell.workspace-manager .sidebar-foot,
+.app-shell.workspace-manager .workspace-select {
+  border-color: var(--manager-line);
+  background: #f8fbff;
+}
+
+.app-shell.workspace-manager .actor-chip,
+.app-shell.workspace-manager .workspace-select span {
+  color: var(--manager-heading);
+}
+
+.app-shell.workspace-manager .sidebar-foot small {
+  color: var(--manager-muted);
+}
+
+.app-shell.workspace-manager .workspace-select select {
+  background: #fff;
+  color: var(--manager-heading);
+  border-color: var(--manager-line);
+}
+
+.app-shell.workspace-manager .sidebar-logout {
+  border-color: var(--manager-line);
+  background: #fff;
+  color: #475569;
+}
+
+.app-shell.workspace-manager .sidebar-logout:hover {
+  background: #fee2e2;
+  border-color: #fecaca;
+  color: var(--manager-danger);
+}
+
+.app-shell.workspace-manager .topbar {
+  background: rgba(255, 255, 255, .92);
+  backdrop-filter: blur(10px);
+}
+
+.app-shell.workspace-manager .manager-page {
+  gap: 1rem;
+  max-width: min(1180px, 100%);
+}
+
+.app-shell.workspace-manager .manager-page-header {
+  padding: 0 0 1rem;
+  margin-bottom: .25rem;
+  border-bottom: 1px solid var(--manager-line);
+}
+
+.app-shell.workspace-manager .manager-page-header h1 {
+  color: var(--manager-heading);
+  font-size: clamp(1.35rem, 2.4vw, 1.9rem);
+  line-height: 1.2;
+  letter-spacing: 0;
+}
+
+.app-shell.workspace-manager .manager-page-header p {
+  color: var(--manager-muted);
+  max-width: 760px;
+}
+
+.app-shell.workspace-manager .eyebrow {
+  color: var(--manager-primary-dark) !important;
+}
+
+.app-shell.workspace-manager .card,
+.app-shell.workspace-manager .manager-card,
+.app-shell.workspace-manager .manager-table-card,
+.app-shell.workspace-manager .manager-filter-card,
+.app-shell.workspace-manager .manager-list-card,
+.app-shell.workspace-manager .manager-approval-card {
+  background: rgba(255, 255, 255, .96);
+  border: 1px solid var(--manager-line);
+  border-radius: 12px;
+  box-shadow: 0 10px 26px rgba(37, 99, 235, .07);
+}
+
+.app-shell.workspace-manager .manager-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: .85rem;
+}
+
+/* Manager dashboard: a clearer command-center hierarchy without changing data or actions. */
+.app-shell.workspace-manager .manager-dashboard-page {
+  position: relative;
+}
+
+.app-shell.workspace-manager .manager-dashboard-page .manager-page-header {
+  position: relative;
+  overflow: hidden;
+  padding: 1.35rem 1.5rem 1.25rem;
+  border: 1px solid #cbdcf8;
+  border-radius: 18px;
+  background: radial-gradient(circle at 92% 10%, rgba(147,197,253,.32), transparent 28%), linear-gradient(135deg, #eff6ff 0%, #ffffff 70%);
+  box-shadow: 0 14px 32px rgba(37,99,235,.08);
+}
+
+.app-shell.workspace-manager .manager-dashboard-page .manager-page-header::after {
+  content: '';
+  position: absolute;
+  width: 180px;
+  height: 180px;
+  right: -70px;
+  bottom: -105px;
+  border-radius: 999px;
+  border: 26px solid rgba(59,130,246,.08);
+}
+
+.app-shell.workspace-manager .manager-dashboard-page .manager-page-header h1 {
+  font-size: clamp(1.65rem, 3vw, 2.35rem);
+  letter-spacing: -.035em;
+}
+
+.app-shell.workspace-manager .manager-dashboard-page .manager-page-header .btn {
+  position: relative;
+  z-index: 1;
+}
+
+.app-shell.workspace-manager .manager-dashboard-page .manager-kpi-card {
+  position: relative;
+  min-height: 118px;
+  padding: 1.15rem;
+  overflow: hidden;
+  transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+}
+
+.app-shell.workspace-manager .manager-dashboard-page .manager-kpi-card::after {
+  content: '';
+  position: absolute;
+  width: 90px;
+  height: 90px;
+  right: -35px;
+  bottom: -45px;
+  border-radius: 50%;
+  background: rgba(37,99,235,.05);
+}
+
+.app-shell.workspace-manager .manager-dashboard-page .manager-kpi-card:hover {
+  transform: translateY(-2px);
+  border-color: #93c5fd;
+  box-shadow: 0 16px 30px rgba(37,99,235,.13);
+}
+
+.app-shell.workspace-manager .manager-dashboard-page .kpi-value {
+  font-size: 1.65rem;
+  letter-spacing: -.025em;
+}
+
+.app-shell.workspace-manager .manager-dashboard-page .manager-dashboard-layout {
+  grid-template-columns: minmax(0, 1.35fr) minmax(300px, .65fr);
+  align-items: stretch;
+}
+
+.app-shell.workspace-manager .manager-dashboard-page .manager-card {
+  padding: 1.2rem;
+}
+
+.app-shell.workspace-manager .manager-dashboard-page .manager-card .card-head {
+  padding-bottom: .8rem;
+  border-bottom: 1px solid #edf2f7;
+}
+
+.app-shell.workspace-manager .manager-dashboard-page .task-item-btn {
+  min-height: 70px;
+  border-radius: 14px;
+  padding: .85rem;
+  transition: background .18s ease, border-color .18s ease, transform .18s ease;
+}
+
+.app-shell.workspace-manager .manager-dashboard-page .task-item-btn:hover {
+  transform: translateX(2px);
+  border-color: #93c5fd;
+  background: #f8fbff;
+}
+
+.app-shell.workspace-manager .manager-dashboard-page .task-index-badge {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  font-size: .82rem;
+}
+
+.app-shell.workspace-manager .manager-dashboard-page .scope-metrics-box {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.app-shell.workspace-manager .manager-dashboard-page .scope-metric-row {
+  min-height: 92px;
+  align-content: center;
+  background: linear-gradient(145deg, #f8fbff, #eef5ff);
+}
+
+@media (max-width: 1050px) {
+  .app-shell.workspace-manager .manager-kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 760px) {
+  .app-shell.workspace-manager .manager-dashboard-page .manager-page-header { padding: 1rem; }
+  .app-shell.workspace-manager .manager-dashboard-page .manager-dashboard-layout { grid-template-columns: 1fr; }
+  .app-shell.workspace-manager .manager-dashboard-page .scope-metrics-box { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 520px) {
+  .app-shell.workspace-manager .manager-kpi-grid { grid-template-columns: 1fr; }
+}
+
+.app-shell.workspace-manager .manager-kpi-card {
+  display: flex;
+  align-items: center;
+  gap: .85rem;
+  min-width: 0;
+  padding: 1rem;
+  background: rgba(255, 255, 255, .96);
+  border: 1px solid var(--manager-line);
+  border-radius: 12px;
+  box-shadow: 0 10px 26px rgba(37, 99, 235, .07);
+}
+
+.app-shell.workspace-manager .kpi-icon-wrap,
+.app-shell.workspace-manager .approval-icon-box,
+.app-shell.workspace-manager .list-icon {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  flex: none;
+  border-radius: 10px;
+  background: var(--manager-primary-soft);
+  color: var(--manager-primary);
+  border: 1px solid #bfdbfe;
+}
+
+.app-shell.workspace-manager .kpi-icon-wrap.success {
+  background: #ecfdf5;
+  color: var(--manager-success);
+  border-color: #bbf7d0;
+}
+
+.app-shell.workspace-manager .kpi-icon-wrap.warning {
+  background: #fffbeb;
+  color: var(--manager-warning);
+  border-color: #fde68a;
+}
+
+.app-shell.workspace-manager .kpi-info {
+  display: grid;
+  min-width: 0;
+  gap: .1rem;
+}
+
+.app-shell.workspace-manager .kpi-label,
+.app-shell.workspace-manager .box-label,
+.app-shell.workspace-manager .label,
+.app-shell.workspace-manager .cell-title {
+  color: var(--manager-muted);
+  font-size: .72rem;
+  font-weight: 750;
+  text-transform: uppercase;
+  letter-spacing: .04em;
+}
+
+.app-shell.workspace-manager .kpi-value,
+.app-shell.workspace-manager .box-val,
+.app-shell.workspace-manager .val,
+.app-shell.workspace-manager .cell-val,
+.app-shell.workspace-manager .person-name,
+.app-shell.workspace-manager .requester-name {
+  color: var(--manager-heading);
+}
+
+.app-shell.workspace-manager .kpi-value.primary,
+.app-shell.workspace-manager .text-primary {
+  color: var(--manager-primary) !important;
+}
+
+.app-shell.workspace-manager .kpi-value.success {
+  color: var(--manager-success);
+}
+
+.app-shell.workspace-manager .kpi-value.warning {
+  color: var(--manager-warning);
+}
+
+.app-shell.workspace-manager .kpi-subtext,
+.app-shell.workspace-manager .card-desc-text,
+.app-shell.workspace-manager .request-dates-text,
+.app-shell.workspace-manager .person-id,
+.app-shell.workspace-manager .member-role {
+  color: var(--manager-muted);
+}
+
+.app-shell.workspace-manager .manager-dashboard-layout,
+.app-shell.workspace-manager .manager-two-column-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(300px, .75fr);
+  gap: 1rem;
+}
+
+.app-shell.workspace-manager .card-head {
+  margin-bottom: .9rem;
+}
+
+.app-shell.workspace-manager .card-head h2,
+.app-shell.workspace-manager .manager-card h2 {
+  color: var(--manager-heading);
+}
+
+.app-shell.workspace-manager .task-priority-list,
+.app-shell.workspace-manager .personal-list {
+  display: grid;
+  gap: .65rem;
+}
+
+/* Các yêu cầu tăng ca đang được render dưới dạng div, không phải button. */
+.app-shell.workspace-manager .personal-list > div {
+  width: 100%;
+  min-height: 56px;
+  border: 1px solid var(--manager-line);
+  border-radius: 10px;
+  background: #fff;
+  color: var(--manager-ink);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .75rem;
+  padding: .75rem;
+}
+
+.app-shell.workspace-manager .personal-list > div > span {
+  min-width: 0;
+  display: grid;
+  gap: .2rem;
+}
+
+.app-shell.workspace-manager .personal-list > div strong,
+.app-shell.workspace-manager .personal-list > div small {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.app-shell.workspace-manager .personal-list > div small {
+  color: var(--manager-muted);
+  font-size: .75rem;
+}
+
+.app-shell.workspace-manager .task-item-btn,
+.app-shell.workspace-manager .personal-list > button {
+  width: 100%;
+  min-height: 56px;
+  border: 1px solid var(--manager-line);
+  border-radius: 10px;
+  background: #fff;
+  color: var(--manager-ink);
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto auto;
+  gap: .75rem;
+  align-items: center;
+  padding: .75rem;
+  text-align: left;
+}
+
+.app-shell.workspace-manager .task-item-btn:hover,
+.app-shell.workspace-manager .personal-list > button:hover {
+  background: var(--manager-primary-soft);
+  border-color: #bfdbfe;
+}
+
+.app-shell.workspace-manager .task-index-badge {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  display: grid;
+  place-items: center;
+  background: #dbeafe;
+  color: var(--manager-primary-dark);
+  font-weight: 800;
+  font-size: .75rem;
+}
+
+.app-shell.workspace-manager .task-action-tag,
+.app-shell.workspace-manager .request-id-tag,
+.app-shell.workspace-manager .btn-review-link {
+  display: inline-flex;
+  align-items: center;
+  gap: .25rem;
+  width: max-content;
+  border-radius: 999px;
+  background: var(--manager-primary-soft);
+  color: var(--manager-primary-dark);
+  border: 1px solid #bfdbfe;
+  padding: .35rem .6rem;
+  font-size: .75rem;
+  font-weight: 750;
+}
+
+.app-shell.workspace-manager .scope-metrics-box,
+.app-shell.workspace-manager .summary-boxes-grid,
+.app-shell.workspace-manager .request-details-summary,
+.app-shell.workspace-manager .member-info-fields {
+  display: grid;
+  gap: .75rem;
+}
+
+.app-shell.workspace-manager .scope-metric-row,
+.app-shell.workspace-manager .summary-box,
+.app-shell.workspace-manager .detail-cell,
+.app-shell.workspace-manager .info-row {
+  display: grid;
+  gap: .25rem;
+  border: 1px solid var(--manager-line);
+  border-radius: 10px;
+  background: #f8fbff;
+  padding: .85rem;
+}
+
+.app-shell.workspace-manager .manager-security-banner,
+.app-shell.workspace-manager .manager-alert-banner,
+.app-shell.workspace-manager .inline-alert {
+  display: flex;
+  gap: .65rem;
+  align-items: flex-start;
+  border-radius: 10px;
+  border: 1px solid var(--manager-line);
+  background: #f8fbff;
+  color: var(--manager-muted);
+  padding: .85rem;
+}
+
+.app-shell.workspace-manager .manager-alert-banner.warning {
+  background: #fffbeb;
+  border-color: #fde68a;
+  color: #92400e;
+}
+
+.app-shell.workspace-manager .manager-alert-banner.success {
+  background: #ecfdf5;
+  border-color: #bbf7d0;
+  color: var(--manager-success);
+}
+
+.app-shell.workspace-manager .manager-alert-banner.danger,
+.app-shell.workspace-manager .inline-alert.danger {
+  background: #fef2f2;
+  border-color: #fecaca;
+  color: var(--manager-danger);
+}
+
+.app-shell.workspace-manager .inline-alert.success {
+  background: #ecfdf5;
+  border-color: #bbf7d0;
+  color: var(--manager-success);
+}
+
+.app-shell.workspace-manager .manager-filter-card {
+  padding: .85rem;
+}
+
+.app-shell.workspace-manager .filter-search-box,
+.app-shell.workspace-manager .search-input {
+  width: 100%;
+}
+
+.app-shell.workspace-manager .filter-search-box {
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+  border: 1px solid var(--manager-line);
+  background: #fff;
+  border-radius: 10px;
+  padding: 0 .85rem;
+  min-height: 48px;
+}
+
+.app-shell.workspace-manager .filter-search-box:focus-within {
+  border-color: var(--manager-primary);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, .12);
+}
+
+.app-shell.workspace-manager .search-input {
+  border: 0;
+  background: transparent;
+  outline: 0;
+  color: var(--manager-heading);
+}
+
+.app-shell.workspace-manager .table-responsive-wrap {
+  width: 100%;
+  overflow: auto;
+}
+
+.app-shell.workspace-manager .manager-data-table {
+  width: 100%;
+  min-width: 860px;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: .82rem;
+  table-layout: fixed;
+}
+
+.app-shell.workspace-manager .manager-data-table th:first-child,
+.app-shell.workspace-manager .manager-data-table td:first-child {
+  width: 31%;
+}
+
+.app-shell.workspace-manager .manager-data-table th:nth-child(2),
+.app-shell.workspace-manager .manager-data-table td:nth-child(2) {
+  width: 16%;
+}
+
+.app-shell.workspace-manager .manager-data-table th:nth-child(3),
+.app-shell.workspace-manager .manager-data-table td:nth-child(3) {
+  width: 13%;
+}
+
+.app-shell.workspace-manager .manager-data-table th:nth-child(4),
+.app-shell.workspace-manager .manager-data-table td:nth-child(4) {
+  width: 22%;
+}
+
+.app-shell.workspace-manager .manager-data-table th:last-child,
+.app-shell.workspace-manager .manager-data-table td:last-child {
+  width: 18%;
+  min-width: 150px;
+  white-space: nowrap;
+}
+
+.app-shell.workspace-manager .manager-data-table th {
+  background: #f8fbff;
+  color: var(--manager-muted);
+  border-bottom: 1px solid var(--manager-line);
+  padding: .85rem 1rem;
+}
+
+.app-shell.workspace-manager .manager-data-table td {
+  border-bottom: 1px solid #eef2f7;
+  padding: .9rem 1rem;
+  vertical-align: middle;
+}
+
+.app-shell.workspace-manager .manager-data-table td:nth-child(4) {
+  min-width: 165px;
+}
+
+.app-shell.workspace-manager .manager-data-table td:last-child .btn {
+  min-width: 136px;
+  white-space: nowrap;
+}
+
+.app-shell.workspace-manager .manager-data-table tbody tr:hover {
+  background: var(--manager-primary-soft);
+}
+
+.app-shell.workspace-manager .person-cell-item,
+.app-shell.workspace-manager .member-profile-header,
+.app-shell.workspace-manager .approval-card-main,
+.app-shell.workspace-manager .approval-card-action,
+.app-shell.workspace-manager .approval-actions-bar {
+  display: flex;
+  align-items: center;
+  gap: .8rem;
+}
+
+.app-shell.workspace-manager .person-cell-item > div:last-child {
+  min-width: 0;
+}
+
+.app-shell.workspace-manager .person-name,
+.app-shell.workspace-manager .person-id {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.app-shell.workspace-manager .person-id {
+  margin-top: .18rem;
+  font-size: .7rem;
+  line-height: 1.2;
+  font-weight: 650;
+  letter-spacing: .01em;
+}
+
+.app-shell.workspace-manager .approval-card-main {
+  align-items: flex-start;
+}
+
+.app-shell.workspace-manager .approval-card-action,
+.app-shell.workspace-manager .approval-actions-bar {
+  justify-content: flex-end;
+}
+
+.app-shell.workspace-manager .avatar-circle-sm,
+.app-shell.workspace-manager .avatar-circle-lg {
+  display: grid;
+  place-items: center;
+  border-radius: 999px;
+  background: #dbeafe;
+  color: var(--manager-primary-dark);
+  font-weight: 800;
+}
+
+.app-shell.workspace-manager .avatar-circle-sm {
+  width: 38px;
+  height: 38px;
+  font-size: .75rem;
+}
+
+.app-shell.workspace-manager .avatar-circle-lg {
+  width: 72px;
+  height: 72px;
+  font-size: 1.2rem;
+}
+
+.app-shell.workspace-manager .approvals-grid {
+  display: grid;
+  gap: .85rem;
+}
+
+.app-shell.workspace-manager .manager-approval-card {
+  padding: 1rem;
+}
+
+.app-shell.workspace-manager .approval-meta,
+.app-shell.workspace-manager .task-meta,
+.app-shell.workspace-manager .member-identity {
+  display: grid;
+  min-width: 0;
+  gap: .2rem;
+}
+
+.app-shell.workspace-manager .meta-top-row {
+  display: flex;
+  align-items: center;
+  gap: .55rem;
+  flex-wrap: wrap;
+}
+
+.app-shell.workspace-manager .field {
+  display: grid;
+  gap: .4rem;
+  color: var(--manager-heading);
+  font-size: .78rem;
+  font-weight: 750;
+}
+
+.app-shell.workspace-manager .field input,
+.app-shell.workspace-manager .field select,
+.app-shell.workspace-manager .field textarea {
+  min-height: 46px;
+  border: 1px solid var(--manager-line) !important;
+  border-radius: 10px !important;
+  background: #fff !important;
+  color: var(--manager-heading) !important;
+}
+
+.app-shell.workspace-manager .field textarea {
+  padding: .75rem;
+  resize: vertical;
+}
+
+.app-shell.workspace-manager .btn.primary {
+  background: var(--manager-primary) !important;
+  border-color: var(--manager-primary) !important;
+  color: #fff !important;
+  border-radius: 10px !important;
+  box-shadow: 0 8px 20px rgba(37, 99, 235, .18) !important;
+}
+
+.app-shell.workspace-manager .btn.primary:hover {
+  background: var(--manager-primary-dark) !important;
+  border-color: var(--manager-primary-dark) !important;
+}
+
+.app-shell.workspace-manager .btn.secondary,
+.app-shell.workspace-manager .btn-back-link,
+.app-shell.workspace-manager .btn-view-member {
+  background: #fff !important;
+  color: var(--manager-primary-dark) !important;
+  border: 1px solid #bfdbfe !important;
+  border-radius: 10px !important;
+  box-shadow: none !important;
+  font-weight: 750;
+}
+
+.app-shell.workspace-manager .btn-view-member {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  gap: .35rem;
+  min-width: 96px;
+  min-height: 36px;
+  padding: .45rem .7rem !important;
+  white-space: nowrap;
+  line-height: 1;
+}
+
+.app-shell.workspace-manager .btn.secondary:hover,
+.app-shell.workspace-manager .btn-back-link:hover,
+.app-shell.workspace-manager .btn-view-member:hover {
+  background: var(--manager-primary-soft) !important;
+}
+
+.app-shell.workspace-manager .empty-state-box {
+  display: grid;
+  place-items: center;
+  text-align: center;
+  gap: .4rem;
+  min-height: 220px;
+  padding: 1.5rem;
+  color: var(--manager-muted);
+}
+
+.app-shell.workspace-manager .empty-state-box h2 {
+  color: var(--manager-heading);
+  font-size: 1rem;
+}
+
+.app-shell.workspace-manager .timeline-list {
+  display: grid;
+  gap: .75rem;
+  margin-top: 1rem;
+}
+
+.app-shell.workspace-manager .timeline-item {
+  display: flex;
+  gap: .65rem;
+  align-items: flex-start;
+}
+
+.app-shell.workspace-manager .timeline-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  background: var(--manager-primary);
+  margin-top: .25rem;
+}
+
+.app-shell.workspace-manager .modal.manager-modal,
+.app-shell.workspace-manager .modal {
+  border-radius: 12px;
+  border: 1px solid var(--manager-line);
+}
+
+.app-shell.workspace-manager .bottom-nav {
+  box-shadow: 0 -10px 30px rgba(15, 23, 42, .08);
+  z-index: 90;
+}
+
+.app-shell.workspace-manager .bottom-nav a.active {
+  color: var(--manager-primary) !important;
+}
+
+@media (max-width: 900px) {
+  .app-shell.workspace-manager .shell-main > main {
+    padding: 22px 18px 104px;
+  }
+
+  .app-shell.workspace-manager .manager-kpi-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .app-shell.workspace-manager .manager-dashboard-layout,
+  .app-shell.workspace-manager .manager-two-column-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 760px) {
+  .app-shell.workspace-manager .shell-main > main {
+    padding: 18px 14px 120px;
+  }
+
+  .app-shell.workspace-manager.mobile-actor .bottom-nav {
+    display: grid !important;
+    position: fixed !important;
+    background: #fff;
+    border-top: 1px solid var(--manager-line);
+  }
+
+  .app-shell.workspace-manager .manager-page {
+    gap: .85rem;
+  }
+
+  .app-shell.workspace-manager .manager-page-header {
+    gap: .85rem;
+    margin-bottom: .25rem;
+  }
+
+  .app-shell.workspace-manager .manager-page-header h1 {
+    font-size: 1.35rem;
+  }
+
+  .app-shell.workspace-manager .header-action-wrap,
+  .app-shell.workspace-manager .header-action-wrap > a,
+  .app-shell.workspace-manager .header-action-wrap > button {
+    width: 100%;
+  }
+
+  .app-shell.workspace-manager .manager-kpi-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .app-shell.workspace-manager .manager-kpi-card {
+    padding: .9rem;
+  }
+
+  .app-shell.workspace-manager .task-item-btn {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+  }
+
+  .app-shell.workspace-manager .task-item-btn svg {
+    display: none;
+  }
+
+  .app-shell.workspace-manager .task-action-tag {
+    white-space: nowrap;
+  }
+
+  .app-shell.workspace-manager .approval-card-main,
+  .app-shell.workspace-manager .approval-card-action,
+  .app-shell.workspace-manager .approval-actions-bar {
+    align-items: stretch;
+  }
+
+  .app-shell.workspace-manager .approval-card-main,
+  .app-shell.workspace-manager .approval-card-action,
+  .app-shell.workspace-manager .approval-actions-bar,
+  .app-shell.workspace-manager .member-profile-header {
+    flex-direction: column;
+  }
+
+  .app-shell.workspace-manager .approval-actions-bar .btn,
+  .app-shell.workspace-manager .btn.primary,
+  .app-shell.workspace-manager .btn.secondary {
+    width: 100%;
+  }
+
+  .app-shell.workspace-manager .manager-data-table {
+    min-width: 860px;
+  }
+}

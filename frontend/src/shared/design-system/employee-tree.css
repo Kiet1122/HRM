@@ -1,0 +1,499 @@
+/* ==========================================================================
+   Employee Org-Tree  —  Luxury Executive Design System
+   ========================================================================== */
+
+/* ---- Page wrapper ---- */
+.etree-page {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  width: 100%;
+  max-width: 1500px;
+  margin: 0 auto;
+  padding-bottom: 3rem;
+  animation: fadeIn 0.3s ease-out;
+}
+
+/* ---- Metrics row ---- */
+.etree-metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1.25rem;
+}
+
+.etree-metric {
+  position: relative;
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  padding: 1.25rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  box-shadow: 0 4px 20px -4px rgba(15,23,42,0.05);
+  overflow: hidden;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.etree-metric::before {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 4px;
+  background: var(--etm-accent, #1e3a8a);
+  border-radius: 16px 0 0 16px;
+}
+
+.etree-metric:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px -4px rgba(15,23,42,0.1);
+}
+
+.etree-metric-hd {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: #64748b;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.etree-metric-ico {
+  width: 36px; height: 36px;
+  border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--etm-bg, #eef2ff);
+  color: var(--etm-accent, #1e3a8a);
+}
+
+.etree-metric-val {
+  font-size: 2rem;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  color: #0f172a;
+  line-height: 1;
+}
+
+.etree-metric-ft {
+  font-size: 0.74rem;
+  color: #94a3b8;
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+/* ---- Toolbar ---- */
+.etree-toolbar {
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  padding: 1rem 1.25rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+  box-shadow: 0 2px 8px rgba(15,23,42,0.03);
+}
+
+.etree-search {
+  position: relative;
+  flex: 1;
+  min-width: 240px;
+  max-width: 440px;
+}
+
+.etree-search input {
+  width: 100%;
+  height: 40px;
+  padding: 0 1rem 0 2.5rem;
+  border-radius: 10px;
+  border: 1px solid #cbd5e1;
+  background: #f8fafc;
+  font-size: 0.875rem;
+  color: #0f172a;
+  transition: all 0.15s ease;
+}
+
+.etree-search input:focus {
+  background: #fff;
+  border-color: #1e3a8a;
+  box-shadow: 0 0 0 3px rgba(30,58,138,0.1);
+  outline: none;
+}
+
+.etree-search-ico {
+  position: absolute;
+  left: 0.75rem;
+  top: 50%; transform: translateY(-50%);
+  color: #94a3b8;
+  pointer-events: none;
+}
+
+.etree-toolbar-spacer { flex: 1; }
+
+/* ---- Toggle tabs ---- */
+.etree-view-toggle {
+  display: inline-flex;
+  background: #f1f5f9;
+  border-radius: 10px;
+  padding: 3px;
+  border: 1px solid #e2e8f0;
+}
+
+.etree-view-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.4rem 0.9rem;
+  border: none;
+  border-radius: 7px;
+  background: transparent;
+  font-size: 0.825rem;
+  font-weight: 600;
+  color: #64748b;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.etree-view-btn.active {
+  background: #fff;
+  color: #0f172a;
+  box-shadow: 0 1px 4px rgba(15,23,42,0.1);
+}
+
+/* ---- Expand / collapse controls ---- */
+.etree-control-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.4rem 0.85rem;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  background: #fff;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #475569;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.etree-control-btn:hover {
+  background: #f8fafc;
+  border-color: #cbd5e1;
+  color: #0f172a;
+}
+
+/* ---- Main tree card ---- */
+.etree-card {
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 2px 10px rgba(15,23,42,0.03);
+}
+
+.etree-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 1.5rem;
+  border-bottom: 1px solid #f1f5f9;
+  background: #f8fafc;
+}
+
+.etree-card-head h2 {
+  font-size: 0.95rem;
+  font-weight: 800;
+  color: #0f172a;
+  margin: 0;
+}
+
+.etree-body { padding: 1rem; }
+
+/* ---- Tree node ---- */
+.etree-node {
+  position: relative;
+}
+
+.etree-node-row {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.55rem 0.75rem;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background 0.12s ease;
+  border: none;
+  background: transparent;
+  width: 100%;
+  text-align: left;
+}
+
+.etree-node-row:hover {
+  background: #f8fafc;
+}
+
+.etree-node-row.node-selected {
+  background: #eef2ff;
+}
+
+.etree-node-toggle {
+  width: 20px; height: 20px;
+  display: flex; align-items: center; justify-content: center;
+  color: #94a3b8;
+  flex-shrink: 0;
+  transition: transform 0.18s ease;
+}
+
+.etree-node-toggle.open { transform: rotate(90deg); }
+
+.etree-node-icon {
+  width: 32px; height: 32px;
+  border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #fff;
+}
+
+.etree-node-label {
+  flex: 1;
+  min-width: 0;
+}
+
+.etree-node-label strong {
+  display: block;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #0f172a;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.etree-node-label small {
+  font-size: 0.74rem;
+  color: #64748b;
+  font-family: ui-monospace, SFMono-Regular, monospace;
+}
+
+.etree-node-chips {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  flex-shrink: 0;
+  margin-left: auto;
+}
+
+.etree-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 0.18rem 0.55rem;
+  border-radius: 9999px;
+}
+
+.etree-chip-emp {
+  background: #e0f2fe;
+  color: #0369a1;
+  border: 1px solid #bae6fd;
+}
+
+.etree-chip-child {
+  background: #f3e8ff;
+  color: #7c3aed;
+  border: 1px solid #ddd6fe;
+}
+
+.etree-chip-empty {
+  background: #f1f5f9;
+  color: #94a3b8;
+  border: 1px solid #e2e8f0;
+}
+
+/* ---- Tree connector lines ---- */
+.etree-children {
+  position: relative;
+  margin-left: 1.25rem;
+  padding-left: 1.25rem;
+  border-left: 2px solid #e2e8f0;
+  margin-top: 2px;
+  margin-bottom: 2px;
+}
+
+/* ---- Employee list under a node ---- */
+.etree-emp-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  margin-top: 4px;
+  margin-left: 2.2rem;
+}
+
+.etree-emp-row {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.45rem 0.65rem;
+  border-radius: 8px;
+  transition: background 0.12s ease;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.etree-emp-row:hover {
+  background: #f8fafc;
+}
+
+.etree-emp-avatar {
+  width: 30px; height: 30px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.7rem;
+  font-weight: 800;
+  color: #fff;
+  flex-shrink: 0;
+}
+
+.etree-emp-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.etree-emp-name {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #0f172a;
+  display: block;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.etree-emp-meta {
+  font-size: 0.72rem;
+  color: #64748b;
+  display: flex;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+}
+
+.etree-emp-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.1rem 0.45rem;
+  border-radius: 5px;
+  font-size: 0.66rem;
+  font-weight: 700;
+}
+
+.etree-emp-active { background: #dcfce7; color: #15803d; }
+.etree-emp-inactive { background: #f1f5f9; color: #64748b; }
+
+/* ---- Flat "by department" view cards ---- */
+.etree-flat-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+  gap: 1.25rem;
+}
+
+.etree-dept-card {
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 2px 10px rgba(15,23,42,0.03);
+  transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.etree-dept-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 28px -5px rgba(15,23,42,0.09);
+}
+
+.etree-dept-head {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1rem 1.25rem;
+  border-bottom: 1px solid #f1f5f9;
+  background: #f8fafc;
+}
+
+.etree-dept-icon {
+  width: 36px; height: 36px;
+  border-radius: 9px;
+  display: flex; align-items: center; justify-content: center;
+  background: #eef2ff;
+  color: #1e3a8a;
+  flex-shrink: 0;
+}
+
+.etree-dept-name {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.etree-dept-count {
+  margin-left: auto;
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 0.2rem 0.55rem;
+  background: #e0f2fe;
+  color: #0369a1;
+  border-radius: 9999px;
+  border: 1px solid #bae6fd;
+}
+
+.etree-dept-members {
+  padding: 0.5rem;
+  max-height: 300px;
+  overflow-y: auto;
+}
+
+/* ---- Highlight ---- */
+.etree-highlight {
+  background: #fef9c3;
+  border-radius: 3px;
+}
+
+/* ---- Empty / loading ---- */
+.etree-empty {
+  padding: 3rem;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  color: #64748b;
+}
+
+.etree-empty-ico {
+  width: 56px; height: 56px;
+  border-radius: 50%;
+  background: #f1f5f9;
+  display: flex; align-items: center; justify-content: center;
+  color: #cbd5e1;
+}
+
+/* ---- Level badge ---- */
+.etree-level-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.15rem 0.5rem;
+  border-radius: 6px;
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.etree-l0 { background: #0f172a; color: #e2e8f0; }
+.etree-l1 { background: #1e3a8a; color: #bfdbfe; }
+.etree-l2 { background: #0369a1; color: #bae6fd; }
+.etree-l3 { background: #059669; color: #a7f3d0; }
+.etree-l4 { background: #7c3aed; color: #ddd6fe; }

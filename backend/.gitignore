@@ -1,0 +1,7 @@
+**/bin/
+**/obj/
+.lan-certificates/
+.env
+*.user
+*.suo
+TestResults/

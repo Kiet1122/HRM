@@ -1,0 +1,455 @@
+/* Unified personal workspace polish for the 15 self-service HRM screens. */
+.app-shell.workspace-personal {
+  --personal-primary: #2563eb;
+  --personal-primary-dark: #1d4ed8;
+  --personal-primary-soft: #eff6ff;
+  --personal-ink: #1e293b;
+  --personal-heading: #172554;
+  --personal-muted: #64748b;
+  --personal-line: #dbe3ef;
+  --personal-surface: #f6f8fb;
+}
+
+.app-shell.workspace-personal .shell-main {
+  background:
+    linear-gradient(180deg, #f8fbff 0%, var(--personal-surface) 240px),
+    var(--personal-surface);
+}
+
+.app-shell.workspace-personal.mobile-actor .shell-main > main,
+.app-shell.workspace-personal .shell-main > main {
+  padding: 28px 32px 64px;
+  max-width: min(1180px, 100%) !important;
+}
+
+.app-shell.workspace-personal .shell-main > main {
+  color: var(--personal-ink);
+  background: transparent;
+}
+
+/* Dashboard starts immediately below the top bar. Other personal screens
+   keep the normal page breathing room. */
+.app-shell.workspace-personal .shell-main > main.personal-dashboard-page {
+  padding-top: 12px;
+}
+
+.app-shell.workspace-personal .shell-main > main > section,
+.app-shell.workspace-personal .shell-main > main > div {
+  min-width: 0;
+}
+
+.app-shell.workspace-personal .shell-main > main h1,
+.app-shell.workspace-personal .shell-main > main h2,
+.app-shell.workspace-personal .shell-main > main h3,
+.app-shell.workspace-personal .shell-main > main strong {
+  letter-spacing: 0;
+}
+
+.app-shell.workspace-personal .shell-main > main input,
+.app-shell.workspace-personal .shell-main > main select,
+.app-shell.workspace-personal .shell-main > main textarea {
+  min-height: 42px;
+  border-radius: 8px;
+}
+
+.app-shell.workspace-personal .shell-main > main textarea {
+  line-height: 1.55;
+}
+
+.app-shell.workspace-personal .shell-main > main a,
+.app-shell.workspace-personal .shell-main > main button {
+  -webkit-tap-highlight-color: transparent;
+}
+
+.app-shell.workspace-personal .shell-main > main button,
+.app-shell.workspace-personal .shell-main > main a[class*="bg-slate-900"],
+.app-shell.workspace-personal .shell-main > main a[class*="bg-blue-700"] {
+  min-height: 42px;
+}
+
+.app-shell.workspace-personal .shell-main > main a[class*="bg-slate-900"],
+.app-shell.workspace-personal .shell-main > main button[class*="bg-slate-900"],
+.app-shell.workspace-personal .shell-main > main [class*="group-hover:bg-slate-900"]:hover {
+  background: var(--personal-primary) !important;
+}
+
+.app-shell.workspace-personal .shell-main > main a[class*="bg-slate-900"]:hover,
+.app-shell.workspace-personal .shell-main > main button[class*="bg-slate-900"]:hover {
+  background: var(--personal-primary-dark) !important;
+}
+
+.app-shell.workspace-personal .shell-main > main [class*="text-slate-900"],
+.app-shell.workspace-personal .shell-main > main [class*="text-slate-950"] {
+  color: var(--personal-heading) !important;
+}
+
+.app-shell.workspace-personal .shell-main > main [class*="border-slate-900"] {
+  border-color: var(--personal-primary) !important;
+}
+
+.app-shell.workspace-personal .shell-main > main [class*="ring-slate-900"] {
+  --tw-ring-color: rgba(37, 99, 235, .34) !important;
+}
+
+.app-shell.workspace-personal .shell-main > main [class*="bg-slate-900"] {
+  background: var(--personal-primary) !important;
+}
+
+.app-shell.workspace-personal .shell-main > main table {
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+.app-shell.workspace-personal .shell-main > main th {
+  white-space: nowrap;
+}
+
+.app-shell.workspace-personal .shell-main > main td {
+  vertical-align: middle;
+}
+
+.app-shell.workspace-personal .shell-main > main .rounded-2xl {
+  border-radius: 12px;
+}
+
+.app-shell.workspace-personal .shell-main > main .rounded-xl {
+  border-radius: 8px;
+}
+
+.app-shell.workspace-personal .shell-main > main .shadow-lg,
+.app-shell.workspace-personal .shell-main > main .shadow-md,
+.app-shell.workspace-personal .shell-main > main .shadow-sm {
+  box-shadow: 0 10px 26px rgba(37, 99, 235, .07);
+}
+
+.app-shell.workspace-personal .shell-main > main .bg-gradient-to-r {
+  background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%) !important;
+}
+
+.app-shell.workspace-personal .shell-main > main [class*="bg-white"] {
+  background-color: rgba(255, 255, 255, .96) !important;
+}
+
+.app-shell.workspace-personal .shell-main > main [class*="bg-slate-50"],
+.app-shell.workspace-personal .shell-main > main [class*="bg-slate-100"] {
+  background-color: #f1f7ff !important;
+}
+
+.app-shell.workspace-personal .shell-main > main [class*="hover:border-slate-900"]:hover {
+  border-color: var(--personal-primary) !important;
+}
+
+.app-shell.workspace-personal .shell-main > main [class*="text-white"] {
+  color: #ffffff !important;
+}
+
+.personal-page-header {
+  min-width: 0;
+}
+
+.personal-page-header h1 {
+  color: var(--personal-heading);
+}
+
+.personal-page-header p {
+  max-width: 720px;
+}
+
+.personal-breadcrumb {
+  max-width: 100%;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.personal-breadcrumb::-webkit-scrollbar {
+  display: none;
+}
+
+.personal-breadcrumb span {
+  white-space: nowrap;
+}
+
+.personal-header-action {
+  min-width: 0;
+}
+
+.app-shell.workspace-personal .sidebar {
+  background: #ffffff;
+  color: var(--personal-ink);
+  border-right: 1px solid var(--personal-line);
+  box-shadow: 12px 0 32px rgba(37, 99, 235, .08);
+}
+
+.app-shell.workspace-personal .brand {
+  border-bottom-color: var(--personal-line);
+}
+
+.app-shell.workspace-personal .brand-mark {
+  background: var(--personal-primary);
+  color: #fff;
+}
+
+.app-shell.workspace-personal .brand strong {
+  color: var(--personal-heading);
+}
+
+.app-shell.workspace-personal .brand span {
+  color: var(--personal-muted);
+}
+
+.app-shell.workspace-personal .brand .close-nav {
+  color: var(--personal-muted);
+}
+
+.app-shell.workspace-personal .brand .close-nav:hover {
+  background: var(--personal-primary-soft);
+  color: var(--personal-primary);
+}
+
+.app-shell.workspace-personal .sidebar nav {
+  gap: 5px;
+}
+
+.app-shell.workspace-personal .sidebar nav a {
+  min-height: 44px;
+  color: #475569;
+}
+
+.app-shell.workspace-personal .sidebar nav a:hover {
+  background: var(--personal-primary-soft);
+  color: var(--personal-primary);
+}
+
+.app-shell.workspace-personal .sidebar nav a.active {
+  background: #dbeafe;
+  color: var(--personal-primary-dark);
+  box-shadow: inset 3px 0 var(--personal-primary);
+}
+
+.app-shell.workspace-personal .sidebar-foot {
+  border-color: var(--personal-line);
+  background: #f8fbff;
+}
+
+.app-shell.workspace-personal .actor-chip {
+  color: var(--personal-heading);
+}
+
+.app-shell.workspace-personal .sidebar-foot small {
+  color: var(--personal-muted);
+}
+
+.app-shell.workspace-personal .sidebar-logout {
+  border-color: var(--personal-line);
+  background: #fff;
+  color: #475569;
+}
+
+.app-shell.workspace-personal .sidebar-logout:hover {
+  background: #fee2e2;
+  border-color: #fecaca;
+  color: #b91c1c;
+}
+
+.topbar {
+  backdrop-filter: blur(10px);
+}
+
+.bottom-nav {
+  box-shadow: 0 -10px 30px rgba(15, 23, 42, .08);
+  z-index: 80;
+  color: #64748b;
+}
+
+.bottom-nav a {
+  min-width: 0;
+  overflow: hidden;
+  padding: 4px 2px;
+  gap: 4px;
+}
+
+.bottom-nav a span {
+  display: block;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: clamp(8px, 2.7vw, 10px);
+  line-height: 1.15;
+}
+
+.bottom-nav a svg {
+  flex: 0 0 auto;
+  width: 20px;
+  height: 20px;
+}
+
+.bottom-nav a.active {
+  color: var(--personal-primary) !important;
+}
+
+.personal-mobile-card {
+  display: none;
+}
+
+@media (max-width: 900px) {
+  .app-shell.workspace-personal.mobile-actor .shell-main > main,
+  .app-shell.workspace-personal .shell-main > main {
+    padding: 22px 18px 104px;
+  }
+
+  .app-shell.workspace-personal .shell-main > main .grid {
+    min-width: 0;
+  }
+}
+
+@media (max-width: 760px) {
+  .app-shell.workspace-personal.mobile-actor .bottom-nav {
+    display: grid !important;
+    grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+    position: fixed !important;
+    z-index: 90 !important;
+    background: #fff;
+    border-top: 1px solid #dbe3ef;
+    height: calc(68px + env(safe-area-inset-bottom));
+    padding: 4px 4px env(safe-area-inset-bottom);
+  }
+
+  .topbar {
+    height: 64px;
+  }
+
+  .workspace-title {
+    display: none;
+  }
+
+  .top-actions {
+    gap: 4px;
+  }
+
+  .app-shell.workspace-personal.mobile-actor .shell-main > main,
+  .app-shell.workspace-personal .shell-main > main {
+    padding: 18px 14px 120px;
+  }
+
+  .app-shell.workspace-personal .shell-main > main.personal-dashboard-page {
+    padding-top: 10px;
+  }
+
+  .personal-page-header {
+    gap: .85rem;
+    margin-bottom: 1rem;
+  }
+
+  .personal-page-header h1 {
+    font-size: 1.35rem !important;
+    line-height: 1.75rem !important;
+  }
+
+  .personal-page-header p {
+    font-size: .8rem !important;
+    line-height: 1.45;
+  }
+
+  .personal-header-action {
+    width: 100%;
+    display: grid !important;
+    grid-template-columns: 1fr;
+  }
+
+  .personal-header-action > a,
+  .personal-header-action > button,
+  .personal-header-action > select,
+  .personal-header-action > div {
+    width: 100%;
+  }
+
+  .personal-header-action select,
+  .personal-header-action button,
+  .personal-header-action a {
+    min-height: 44px;
+  }
+
+  .app-shell.workspace-personal .shell-main > main .flex {
+    min-width: 0;
+  }
+
+  .app-shell.workspace-personal .shell-main > main table {
+    min-width: 760px;
+  }
+
+  .app-shell.workspace-personal .shell-main > main .overflow-x-auto {
+    border-radius: 10px;
+  }
+
+  .app-shell.workspace-personal .shell-main > main .grid-cols-2,
+  .app-shell.workspace-personal .shell-main > main .grid-cols-3,
+  .app-shell.workspace-personal .shell-main > main .grid-cols-4 {
+    min-width: 0;
+  }
+
+  .app-shell.workspace-personal .shell-main > main td,
+  .app-shell.workspace-personal .shell-main > main th {
+    padding: 12px;
+    white-space: nowrap;
+  }
+
+  .app-shell.workspace-personal .shell-main > main .text-4xl {
+    font-size: 2.1rem;
+    line-height: 2.35rem;
+  }
+
+  .app-shell.workspace-personal .shell-main > main .text-3xl {
+    font-size: 1.8rem;
+    line-height: 2.15rem;
+  }
+
+  .app-shell.workspace-personal .shell-main > main .text-2xl {
+    font-size: 1.35rem;
+    line-height: 1.8rem;
+  }
+
+  .app-shell.workspace-personal .shell-main > main .p-8 {
+    padding: 1.25rem;
+  }
+
+  .app-shell.workspace-personal .shell-main > main .p-6 {
+    padding: 1rem;
+  }
+
+  .app-shell.workspace-personal .shell-main > main .p-5 {
+    padding: 1rem;
+  }
+
+  .app-shell.workspace-personal .shell-main > main input,
+  .app-shell.workspace-personal .shell-main > main select,
+  .app-shell.workspace-personal .shell-main > main textarea {
+    font-size: .9rem !important;
+  }
+
+  .app-shell.workspace-personal .shell-main > main textarea {
+    min-height: 110px;
+  }
+
+  .app-shell.workspace-personal .shell-main > main .rounded-2xl,
+  .app-shell.workspace-personal .shell-main > main .rounded-xl {
+    border-radius: 12px;
+  }
+
+  .app-shell.workspace-personal .shell-main > main .gap-6 {
+    gap: 1rem;
+  }
+
+  .app-shell.workspace-personal .shell-main > main .space-y-6 > :not([hidden]) ~ :not([hidden]) {
+    margin-top: 1rem;
+  }
+
+  .app-shell.workspace-personal .shell-main > main .justify-between {
+    min-width: 0;
+  }
+
+  .app-shell.workspace-personal .shell-main > main .badge,
+  .app-shell.workspace-personal .shell-main > main [class*="rounded-full"][class*="text-"] {
+    max-width: 100%;
+  }
+}
